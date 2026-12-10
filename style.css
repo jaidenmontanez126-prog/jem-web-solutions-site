@@ -973,6 +973,11 @@ h1 em {
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:20px
 }
+@media (min-width:651px) {
+  .service-cards.care-plans {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+}
 .service-cards.single {
   grid-template-columns:1fr
 }
