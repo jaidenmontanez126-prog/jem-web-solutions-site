@@ -1,0 +1,61 @@
+.christmas-greeting {
+  display: none;
+}
+
+.christmas .hero {
+  --text-main: #f8f5ef;
+  --text-soft: #d2cec7;
+  --border-soft: #ffffff38;
+  --accent: #d1d8ff;
+  --button-bg: #efcd90;
+  --button-text: #21180f;
+  position: relative;
+  isolation: isolate;
+  color: var(--text-main);
+  border-radius: 0 0 24px 24px;
+  background:
+    linear-gradient(90deg, #101114f2 0%, #101114ab 39%, transparent 79%),
+    url("assets/christmas-hero.jpg") center right / cover no-repeat #101114;
+}
+
+.christmas .christmas-greeting {
+  display: block;
+  width: fit-content;
+  margin: 0 0 18px;
+  padding: 7px 13px;
+  border: 1px solid #e8bf7370;
+  border-radius: 999px;
+  background: #30251d;
+  color: #ffdf9e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.christmas .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 29px 24px, #f6f5ff8c 1px, transparent 2px) 0 0 / 119px 137px,
+    radial-gradient(circle at 69px 78px, #f6f5ffb0 1.5px, transparent 2.5px) 0 0 / 181px 193px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas .hero::after {
+    animation: christmas-snow 19s linear infinite;
+  }
+}
+
+@keyframes christmas-snow {
+  to { background-position: 119px 137px, -181px 193px; }
+}
+
+@media (max-width: 650px) {
+  .christmas .hero {
+    background:
+      linear-gradient(180deg, #101114b0 0%, #101114ec 30%, #101114ed 59%, #1011142b 100%),
+      url("assets/christmas-hero.jpg") center right / cover no-repeat #101114;
+  }
+}
